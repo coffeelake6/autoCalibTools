@@ -1,0 +1,7 @@
+# ROS Bag 文件（体积过大）
+*.bag
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
