@@ -14,3 +14,14 @@
   - 参数配置集中在文件头部（路径、话题、帧编号、点云字段）
   - 以第一条点云为基准，找时间最接近的双目图像
   - 静止场景无需时间同步，当前只提取一帧
+
+## 2026-06-08 — 阶段一续：LSD 线段检测模块
+
+- **脚本**：`preProcessing/lsd_detector.py`
+  - 参数集中配置在文件头部（路径、LSD 参数、可视化参数）
+  - 使用 OpenCV `createLineSegmentDetector`（LSD_REFINE_STD）
+- **输入**：`data/Kitti/image_*/000000.png`（1920×1200）
+- **输出**：`preProcessing/000000_cam01_lsd.png`、`000000_cam02_lsd.png`
+  - 相机01：2510 条线段
+  - 相机02：2780 条线段
+- 线段可视化叠加在原图上，保存为 PNG
